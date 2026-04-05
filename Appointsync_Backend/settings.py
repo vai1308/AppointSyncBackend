@@ -57,6 +57,17 @@ CORS_ALLOWED_ORIGINS = [
     'http://localhost:4200'
 ]
 
+CORS_ALLOW_CREDENTIALS = True
+
+# required for Django's CSRF checks when frontend origin differs
+CSRF_TRUSTED_ORIGINS = [
+    'http://localhost:4200',
+]
+
+# (optional for local dev) ensure cookies are delivered cross-site in some setups
+SESSION_COOKIE_SAMESITE = None
+CSRF_COOKIE_SAMESITE = None
+
 CORS_ALLOW_METHODS = [
     "DELETE",
     "GET",
@@ -98,6 +109,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'Appointsync_Backend.wsgi.application'
 
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+}
 
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
